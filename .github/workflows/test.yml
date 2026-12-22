@@ -1,0 +1,35 @@
+name: tests
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  scripts:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -r tests/requirements.txt
+      - run: python -m pytest tests --ignore=tests/live
+
+  live-ros:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        distro: [humble, jazzy]
+    container: ros:${{ matrix.distro }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: apt-get update && apt-get install -y python3-pytest python3-numpy
+      - shell: bash
+        run: |
+          source /opt/ros/${{ matrix.distro }}/setup.bash
+          python3 -m pytest tests/live
+          cd skills/ros2-robot-engineer/assets
+          python3 -m pytest test_processing_node.py

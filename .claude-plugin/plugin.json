@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "ros2-field-skills",
+  "displayName": "ROS 2 Field Skills",
+  "version": "0.2.0",
+  "description": "Three skills for ROS 2 robots: build and debug with proof, find what changed since it worked, and find why a sensor is slow",
+  "author": {
+    "name": "Chandan Kumar Rajendra",
+    "url": "https://github.com/Chandan-kumar-R"
+  },
+  "homepage": "https://github.com/Chandan-kumar-R/ros2-field-skills#readme",
+  "repository": "https://github.com/Chandan-kumar-R/ros2-field-skills",
+  "license": "Apache-2.0",
+  "keywords": ["ros2", "robotics", "lidar", "slam", "nav2", "rosbag", "dds", "sensors", "agent-skills"]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "ros2-field-skills",
+  "description": "Claude skills for building, debugging and evaluating ROS 2 robots",
+  "owner": {
+    "name": "Chandan Kumar Rajendra",
+    "url": "https://github.com/Chandan-kumar-R"
+  },
+  "plugins": [
+    {
+      "name": "ros2-field-skills",
+      "source": "./",
+      "description": "Three skills for ROS 2 robots: build and debug with proof, find what changed since it worked, and find why a sensor is slow",
+      "category": "development"
+    }
+  ]
+}
